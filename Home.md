@@ -32,7 +32,9 @@ We want to eventually get the repository enabled on autopublish.meteor.com toget
 15. Add a reference to the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration), taking care to update its status through time.
 
 For more detailed instructions, see the original ["How to do this"](https://github.com/MeteorCommunity/discussions/issues/14) section in the "Official Meteor integrations" thread.
-## Users and Organizations.
+
+
+## Users and Organizations
 
 At the moment we need the `meteorpublish` user to be registered among the maintainers of the package to be published in order for the procedure used by autopublish.meteor.com to work.
 
