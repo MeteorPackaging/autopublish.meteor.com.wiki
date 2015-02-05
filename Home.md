@@ -18,10 +18,12 @@ Submitting PRs directly to upstream repositories: a good strategy could be to ke
 3. identify which brach is used for development (might be `master`, `devel`, `next`, `future`, etc...): usually it is the one with more recent commits...
 4. create a new `meteor-integration` branch starting from the one identifyied at point 3)
 5. identify the build system in use (which is usually leveraged to keep files like `bower.json`, `composer.json`, and `component.json` up to date with new releases' version...)
-6. hook into it to automatically generate the `package.js` file needed for Meteor publish
+6. hook into it to automatically generate the `package.js` file needed for Meteor publish (you can have a look at already presented PRs on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration) to get some quick example and possibly copy/paste some code)
 7. figure out wich files are to be added within the `package.js` file (preferring source files not being minified or uglified...)
 8. test the modified build system 
 9. test the package locally with a simple test app
+10. push the new branch to the fork on *Meteor Packaging*
+11 start the PR process by creating a new pull request on the official repo for the developing branch asking to merge the `meteor-integration` branch from the forked repo (for the OT text you might take inspiration from [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR)
 
 ## Users and Organizations
 
