@@ -2,6 +2,7 @@
 
 * :alarm_clock: : waiting for response
 * :mag: : discussion in progress
+* :construction: : big changes in progress
 * :white_check_mark: : accepted
 * :no_entry_sign: : not accepted
 
@@ -32,7 +33,7 @@
 
 ### Gulp
 
-* :alarm_clock: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
+* :construction: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
 
 
 ### Other
