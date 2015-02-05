@@ -23,8 +23,9 @@ Submitting PRs directly to upstream repositories: a good strategy could be to ke
 8. figure out wich files are to be added within the `package.js` file (preferring source files not being minified or uglified...)
 9. test the modified build system 
 10. test the package locally with a simple test app
-11. push the new branch to the fork on *Meteor Packaging*
-12. start the PR process by creating a new pull request on the official repo for the developing branch asking to merge the `meteor-integration` branch from the forked repo (for the OT text you might take inspiration from [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR)
+11. consider some kwnown [caveats](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Caveat)
+12. push the new branch to the fork on *Meteor Packaging*
+13. start the PR process by creating a new pull request on the official repo for the developing branch asking to merge the `meteor-integration` branch from the forked repo (for the OT text you might take inspiration from [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR)
 13. add a reference the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration) taking care to update its status through time.
 
 
