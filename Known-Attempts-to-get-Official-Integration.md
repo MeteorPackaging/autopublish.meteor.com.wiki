@@ -35,6 +35,7 @@
 ### Gulp
 
 * :construction: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
+* :alarm_clock: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
 
 
 ### Other
