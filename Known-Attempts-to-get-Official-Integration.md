@@ -29,13 +29,13 @@
 
 ### Grunt
 
-* :alarm_clock: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
-* :alarm_clock: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
+* :alarm_clock: :thumbsup: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
+* :alarm_clock: :thumbsup: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
 
 
 ### Gulp
 
-* :construction: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
+* :construction: :thumbsup: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
 * :alarm_clock: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
 
 
