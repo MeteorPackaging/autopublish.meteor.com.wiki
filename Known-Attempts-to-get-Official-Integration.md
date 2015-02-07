@@ -3,6 +3,7 @@
 * :alarm_clock: : waiting for response
 * :mag: : discussion in progress
 * :construction: : big changes in progress
+* :thumbsup: : got positive feed-back
 * :white_check_mark: : accepted
 * :no_entry_sign: : not accepted
 
