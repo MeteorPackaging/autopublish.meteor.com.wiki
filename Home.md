@@ -16,19 +16,19 @@ We want to eventually get the repository enabled on autopublish.meteor.com toget
 # Step by Step Guide
 
 1. Ask @dandv or @splendido in [this issue](https://github.com/MeteorCommunity/discussions/issues/14) for permission to fork the repo in the [MeteorPackaging](https://github.com/MeteorPackaging) org.
-2. Fork the 3rd party library repo in the MeteorPackaging org
-3. Clone the forked repo locally to your machine
+2. Fork the 3rd party library repo in the MeteorPackaging org.
+3. Clone the forked repo locally to your machine.
 4. Read CONTRIBUTING.md and identify which branch is used for development (might be `master`, `devel`, `next`, `future`, etc...). Usually it is the one with more recent commits.
 5. Create a new `meteor-integration` branch starting from the one identified above: `git checkout -b meteor-integration devel`.
 6. Identify the build system in use (which is usually leveraged to keep files like `bower.json`, `composer.json`, and `component.json` up to date with new releases): grunt, gulp, make etc.
-7. Hook into it to automatically generate the `package.js` file needed for `meteor publish` (you can have a look at already presented PRs on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration) to get some quick example and possibly copy/paste some code)
+7. Hook into it to automatically generate the `package.js` file needed for `meteor publish` (you can have a look at already presented PRs on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration) to get some quick example and possibly copy/paste some code).
 8. Figure out which files to add in the `package.js` file. Don't add the minified or uglified files because Meteor already does that bundling. Look for `dist` files instead.
-9. Test the modified build system 
-10. Test the package locally with a simple test app
-11. Consider some known [caveats](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Caveat)
-12. Copy `package.js` into the root directory of the project and `meteor publish --create` the new package to Atmosphere.
+9. Test the modified build system making sure you get the `package.js` file in the root directory of the project.
+10. Test the package locally with a simple test app.
+11. Consider some known [caveats](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Caveat).
+12. `meteor publish --create` the new package to Atmosphere (there should already be a `package.js` file, created with step 9). See [Users and Organizations](#users-and-organizations) below.
 13. Push the new branch to the *Meteor Packaging* fork.
-14. Creating a new pull request against the development branch in the upstream repo, asking to merge the `meteor-integration` branch from the forked repo. See [this template PR text](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR).
+14. Create a new pull request against the development branch in the upstream repo, asking to merge the `meteor-integration` branch from the forked repo. See [this template PR text](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR).
 15. Add a reference to the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration), taking care to update its status through time.
 
 For more detailed instructions, see the original ["How to do this"](https://github.com/MeteorCommunity/discussions/issues/14) section in the "Official Meteor integrations" thread.
