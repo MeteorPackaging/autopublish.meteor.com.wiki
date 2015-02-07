@@ -28,6 +28,7 @@
 
 ### Grunt
 
+* :alarm_clock: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
 * :alarm_clock: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
 
 
