@@ -27,9 +27,10 @@ We want to eventually get the repository enabled on autopublish.meteor.com toget
 10. Test the package locally with a simple test app.
 11. Consider some known [caveats](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Caveat).
 12. `meteor publish --create` the new package to Atmosphere (there should already be a `package.js` file, created with step 9). See [Users and Organizations](#users-and-organizations) below.
-13. Push the new branch to the *Meteor Packaging* fork.
-14. Create a new pull request against the development branch in the upstream repo, asking to merge the `meteor-integration` branch from the forked repo. See [this template PR text](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR).
-15. Add a reference to the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration), taking care to update its status through time.
+13. Commit the changes to the `meteor-integration` branch (the commit message might be `Meteor Integration`): please try to do it with a **single commit** since this might help reviewers to cherry-pick it for testing!
+14. Push the new branch to the *Meteor Packaging* fork.
+15. Create a new pull request against the development branch in the upstream repo, asking to merge the `meteor-integration` branch from the forked repo. See [this template PR text](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR).
+16. Add a reference to the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration), taking care to update its status through time.
 
 For more detailed instructions, see the original ["How to do this"](https://github.com/MeteorCommunity/discussions/issues/14) section in the "Official Meteor integrations" thread.
 
