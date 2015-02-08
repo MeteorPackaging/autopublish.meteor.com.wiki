@@ -7,10 +7,10 @@ In case someone is not comfortable with giving access rights to autopublish.mete
 
 Depending on whether the repository uses releases or tags the following set ups should be used:
 
-### Releases
+#### Releases
 
 ![Settings for Release webhook](https://github.com/MeteorPackaging/autopublish.meteor.com/blob/master/public/imgs/webhook_for_releases.png)
 
-### Tags
+#### Tags
 
 ![Settings for Tag webhook](https://github.com/MeteorPackaging/autopublish.meteor.com/blob/master/public/imgs/webhook_for_tags.png)
