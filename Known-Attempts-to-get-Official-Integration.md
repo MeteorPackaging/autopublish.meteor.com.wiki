@@ -24,7 +24,7 @@
 ### Makefile
 
 * :white_check_mark: [Twix.js](https://github.com/icambron/twix.js/issues/55)
-* :alarm_clock: :thumbsup: [d3](https://github.com/mbostock/d3/issues/2130) (some concerns about giving permissions...)
+* :white_check_mark: [d3](https://github.com/mbostock/d3/issues/2130)
 
 
 ### Grunt
