@@ -22,4 +22,5 @@ All you have to do after accepting this PR would be:
 Please also note that we've already published the current version of the package on [Atmosphere](https://atmospherejs.com/ORG-NAME/PACKAGE-NAME) [`<-- UPDATE LINK`] (Meteor's package directory) under the name `Package Name Here`. If you think another name would be a better fit, just let us know!
 
 Thanks in advance for your availability and collaboration and congratulation for the awesome project!
+
 `Your Name Here` & the [Meteor Packaging Team](https://github.com/orgs/MeteorPackaging/people)
