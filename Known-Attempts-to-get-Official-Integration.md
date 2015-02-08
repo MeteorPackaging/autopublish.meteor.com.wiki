@@ -24,7 +24,7 @@
 ### Makefile
 
 * :white_check_mark: [Twix.js](https://github.com/icambron/twix.js/issues/55)
-* :alarm_clock: [d3](https://github.com/mbostock/d3/issues/2130)
+* :alarm_clock: :thumbsup: [d3](https://github.com/mbostock/d3/issues/2130) (some concerns about giving permissions...)
 
 
 ### Grunt
@@ -36,7 +36,7 @@
 ### Gulp
 
 * :construction: :thumbsup: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
-* :alarm_clock: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
+* :alarm_clock: :thumbsup: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
 
 
 ### Other
