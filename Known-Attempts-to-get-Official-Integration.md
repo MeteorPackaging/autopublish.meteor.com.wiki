@@ -36,7 +36,7 @@
 ### Gulp
 
 * :construction: :thumbsup: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
-* :alarm_clock: :thumbsup: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
+* :white_check_mark: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
 
 
 ### Other
