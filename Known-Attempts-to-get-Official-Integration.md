@@ -29,7 +29,7 @@
 
 ### Grunt
 
-* :alarm_clock: :thumbsup: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
+* :white_check_mark: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
 * :alarm_clock: :thumbsup: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
 
 
