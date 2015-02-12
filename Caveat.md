@@ -19,3 +19,68 @@ Package.describe({
   documentation: "path/to/README.markdown",
 });
 ```
+
+## Useful RegExp
+
+Should you ever had to automatically update the version number appearing inside some `package.js`, `bower.json`. composer.json`, etc. (this will probably happen 99% of the times...) the following regexp might turn useful:
+
+```RegExp
+/(version?\s?=?\:?\s\')([\d\.]*)\'/gi
+```
+
+for example you can configure a Grunt task to be run with [grunt-text-replace](https://www.npmjs.com/package/grunt-text-replace) like this:
+
+```javascript
+module.exports = function(grunt) {
+  var _pkg = grunt.file.readJSON('package.json');
+
+  //Project configuration.
+  grunt.initConfig({
+    pkg: _pkg,
+    replace: {
+      example: {
+        src: [
+          'bower.js',
+          'package.js',
+        ],
+        overwrite: true,
+        replacements: [{
+          from: /(version?\s?=?\:?\s\')([\d\.]*)\'/gi,
+          to: '$1' + _pkg.version + "'"
+        }]
+      }
+    }
+  });
+  
+  grunt.loadNpmTasks('grunt-text-replace');
+  
+  grunt.registerTask('sometask', ['taskone', 'tasktwo', 'replace', 'taskthree']);
+};
+```
+
+supposing
+
+```
+_pck.version = 2.0.0
+```
+
+the above task should be able to perform the following replaces:
+
+```
+version =: '1.1.1'  -->  version =: '2.0.0'
+version=: '1.1.1'   -->  version=: '2.0.0'
+version : '1.1.1'   -->  version : '2.0.0'
+version: '1.1.1'    -->  version: '2.0.0'
+version = '1.1.1'   -->  version = '2.0.0'
+version= '1.1.1'    -->  version= '2.0.0'
+version  '1.1.1'    -->  version  '2.0.0'
+version '1.1.1'     -->  version '2.0.0'
+version =:'1.1.1'   -->  version =:'2.0.0'
+version=:'1.1.1'    -->  version=:'2.0.0'
+version :'1.1.1'    -->  version :'2.0.0'
+version:'1.1.1'     -->  version:'2.0.0'
+version ='1.1.1'    -->  version ='2.0.0'
+version='1.1.1'     -->  version='2.0.0'
+version '1.1.1'     -->  version '2.0.0'
+version'1.1.1'      -->  version'2.0.0'
+```
