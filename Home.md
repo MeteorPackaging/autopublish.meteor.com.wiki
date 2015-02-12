@@ -15,24 +15,33 @@ We want to eventually get the repository enabled on autopublish.meteor.com toget
 
 # Step by Step Guide
 
-1. Ask @dandv or @splendido in [this issue](https://github.com/MeteorCommunity/discussions/issues/14) for permission to fork the repo in the [MeteorPackaging](https://github.com/MeteorPackaging) org.
+1. File an issue in [MeteorPackaging/discussions](https://github.com/MeteorPackaging/discussions) and ask for permission to fork the repo into the [MeteorPackaging](https://github.com/MeteorPackaging) org. CC @dandv or @splendido if urgent.
 2. Fork the 3rd party library repo in the MeteorPackaging org.
 3. Clone the forked repo locally to your machine.
-4. Read CONTRIBUTING.md and identify which branch is used for development (might be `master`, `devel`, `next`, `future`, etc...). Usually it is the one with more recent commits.
-5. Create a new `meteor-integration` branch starting from the one identified above: `git checkout -b meteor-integration devel`.
-6. Identify the build system in use (which is usually leveraged to keep files like `bower.json`, `composer.json`, and `component.json` up to date with new releases): grunt, gulp, make etc.
-7. Hook into it to automatically generate the `package.js` file needed for `meteor publish` (you can have a look at already presented PRs on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration) to get some quick example and possibly copy/paste some code).
-8. Figure out which files to add in the `package.js` file. Don't add the minified or uglified files because Meteor already does that bundling. Look for `dist` files instead.
-9. Test the modified build system making sure you get the `package.js` file in the root directory of the project.
-10. Test the package locally with a simple test app.
-11. Consider some known [caveats](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Caveat).
-12. `meteor publish --create` the new package to Atmosphere (there should already be a `package.js` file, created with step 9). See [Users and Organizations](#users-and-organizations) below.
-13. Commit the changes to the `meteor-integration` branch (the commit message might be `Meteor Integration`): please try to do it with a **single commit** since this might help reviewers to cherry-pick it for testing!
-14. Push the new branch to the *Meteor Packaging* fork.
-15. Create a new pull request against the development branch in the upstream repo, asking to merge the `meteor-integration` branch from the forked repo. See [this template PR text](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR).
-16. Add a reference to the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration), taking care to update its status through time.
+4. `cd <repo>;  git remote add upstream <repo_url_of_the_library>`
+5. `git fetch upstream`
+6. Read CONTRIBUTING.md and identify which branch is used for development (might be `master`, `devel`, `next`, `future`, etc...). Usually it is the one with more recent commits.
+7. Create a new `meteor-integration` branch starting from the one identified above: `git checkout -b meteor-integration devel`.
+8. Identify the build system in use (which is usually leveraged to keep files like `bower.json`, `composer.json`, and `component.json` up to date with new releases): grunt, gulp, make etc. 
+9. Hook into it using [these templates](https://github.com/MeteorPackaging/grunt-gulp-meteor) to automatically generate the `package.js` file needed for `meteor publish`. For actual examples you can have a look at already presented PRs on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration).
+10. Figure out which files to add in the `package.js` file. Don't add the minified or uglified files because Meteor already does that bundling. Look for `dist` type files instead.
+  * Give a *GOOD* summary in `package.js` (for SEO on Atmosphere), instead of the library's tagline. Example:
 
-For more detailed instructions, see the original ["How to do this"](https://github.com/MeteorCommunity/discussions/issues/14) section in the "Official Meteor integrations" thread.
+    > Mousetrap is a simple library for handling keyboard shortcuts in Javascript.
+
+    For Atmosphere, a repository of JavaScript libraries, this is suboptimal: it repeats the library name, and it says "library" and "JavaScript" (well duh). You only have 100 characters. Don't waste them. Better:
+    > "Mousetrap (official): bind, trigger and handle keyboard events on keys, combinations and sequences"
+
+11. Test the modified build system, while making sure the `package.js` file is copied or symlinked in the root directory of the project.
+12. Test the package locally with a simple test app.
+13. Consider some known [caveats](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Caveat).
+14. `meteor publish --create` the new package to Atmosphere (there should already be a `package.js` file, created with step 9). See [Users and Organizations](#users-and-organizations) below.
+15. Commit the changes to the `meteor-integration` branch (the commit message might be `Meteor Integration`): please try to do it with a **single commit** since this might help reviewers to cherry-pick it for testing!
+16. Push the new branch to the *Meteor Packaging* fork.
+17. Create a new pull request against the development branch in the upstream repo, asking to merge the `meteor-integration` branch from the forked repo. See [this template PR text](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Suggested-OT-texts-for-new-PR).
+18. Add a reference to the newly created PR on [this page](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration), taking care to update its status over time.
+
+For more detailed instructions, see the original ["How to do this"](https://github.com/MeteorCommunity/discussions/issues/14) section in the "Official Meteor integrations" thread. If you see something that should be added to this wiki, please [file an issue](https://github.com/MeteorPackaging/discussions/issues).
 
 
 ## Users and Organizations
@@ -43,5 +52,8 @@ So when starting a new integration attempt you should do the following:
 
 0. Log into your Meteor Developer account at http://meteor.com.
 1. Register a new organization with a name sounding as official as possible, i.e. close to the library's name. If the name is already taken, contact @dandv to be transferred control.
-2. Add `meteorpublish` to the organization's team
-3. Add also other users that might be willing to participate in keeping the package monitored and up to date (e.g., official library maintainers, other users which used to have old wrapper packages for the same library, etc.)
+2. Go to `http://atmospherejs.com/<organizationname>` and edit its profile, adding the name, description, Twitter, GitHub and website.
+  * Please add a detailed description of the organization. **Bad**: "Charts with d3". **Good**: "Re-usable, customizable charts and chart components for d3.js without taking away the power that d3.js gives you"
+3. Add `meteorpublish` to the organization's team
+4. Add also other users that might be willing to participate in keeping the package monitored and up to date (e.g., official library maintainers, other users which used to have old wrapper packages for the same library, etc.)
+5. As a courtesy and [in case you get hit by a bus](http://en.wikipedia.org/wiki/Bus_factor), please add @dandv and @splendido to the organization as well.
