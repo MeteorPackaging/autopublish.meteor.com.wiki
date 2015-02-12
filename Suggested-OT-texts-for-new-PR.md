@@ -1,5 +1,8 @@
 ## Proposal 1 (first attempt)
 
+Please copy the raw Markdown text for the below message. Here we go:
+
+
 Hello guys,
 
 As you might know, the [Meteor](https://www.meteor.com/) community is widely using `Package Name Here`. We had many different wrapper packages all doing the same thing, so I'm submitting a PR that integrates Meteor packaging directly into your repository: at the end of this merge process, in case you'll find yourself comfortable with it, we'll get automated new Meteor package releases with every new release of `Package Name Here`.
