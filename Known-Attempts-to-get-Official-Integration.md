@@ -31,12 +31,12 @@
 
 * :white_check_mark: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
 * :mag: [nvd3](https://github.com/novus/nvd3/pull/782)
-* :alarm_clock: :thumbsup: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
+* :white_check_mark: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
 
 
 ### Gulp
 
-* :construction: :thumbsup: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607)
+* :white_check_mark: [Semantic UI](https://github.com/Semantic-Org/Semantic-UI/issues/1607) (LESS version still to be prepared...)
 * :white_check_mark: [Underscore.string](https://github.com/epeli/underscore.string/pull/404)
 
 
