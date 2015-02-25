@@ -1,11 +1,11 @@
 ## Required web hooks
 
-In case someone is not comfortable with giving access rights to autopublish.meteor.com, it is also possible to let her configure the webhook by hands.
+In case a library maintainer is not comfortable with giving access rights to autopublish.meteor.com, it is also possible to let them configure the webhook manually.
 
-**This is not yet dealt automatically by autopublish.meteor.com** so please contact @splendido in case this happens!
+**This is not yet dealt automatically by autopublish.meteor.com** so please contact @splendido in this situation!
 
 
-Depending on whether the repository uses releases or tags the following set ups should be used:
+Depending on whether the repository uses releases or tags, the following setups should be used:
 
 #### Releases
 
