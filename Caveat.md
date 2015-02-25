@@ -1,17 +1,14 @@
-Here you can find some things you should take into consideration while preparing Meteor integration PRs.
+Below are some aspects you should consider while preparing Meteor integration PRs.
 
-## Package metadata
+## Package name
 
-#### name
-
-the name cannot contain special characters but the `:` (used to separate the publisher's name, from the package's name) and the `-`.
-The `.` is also allowed but...
+The package name must be in the `<organization:package-name>` format. The organization cannot contain any special characters (except possibly `.`?). The package name can contain `-`.
 
 ## README.md
 
-* Meteor parses a long-form package description from the overall project README.md, but doesn't recognize headers unless there is a space between the ocotothorpe and the section name. If we don't add a space here, meteor publish will complain that the long-form description is too long.
+* Meteor parses a long-form package description from the overall project README.md, but doesn't recognize headers unless there is a space between the hash sign and the section name (see [meteor#3644](https://github.com/meteor/meteor/issues/3644)). If we don't add a space here, `meteorpublish` will complain that the long-form description is too long.
 
-* in case the name for the documentation file is not `README.md` (might be `README.markdown` or could be inside a subfolder), the actual name must be specified inside the `Package.describe` call with:
+* If the documentation file is not `README.md` (it might be `README.markdown` or could be inside a subfolder), the actual name must be specified inside the `Package.describe` call with:
 
 ```
 Package.describe({
@@ -20,9 +17,9 @@ Package.describe({
 });
 ```
 
-## Useful RegExp
+## Replacing the version in package.js/bower.json etc.
 
-Should you ever had to automatically update the version number appearing inside some `package.js`, `bower.json`. composer.json`, etc. (this will probably happen 99% of the times...) the following regexp might turn useful:
+Should you ever want to automatically update the version number appearing inside `package.js`, `bower.json`, `composer.json` etc. (this will probably happen 99% of the time...) the following regexp might be useful:
 
 ```RegExp
 /(version?\s?=?\:?\s\')([\d\.]*)\'/gi
@@ -58,13 +55,13 @@ module.exports = function(grunt) {
 };
 ```
 
-supposing
+Let's say we have
 
 ```
 _pck.version = 2.0.0
 ```
 
-the above task should be able to perform the following replaces:
+Then the above task should be able to perform the following replacements:
 
 ```
 version =: '1.1.1'  -->  version =: '2.0.0'
