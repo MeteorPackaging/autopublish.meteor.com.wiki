@@ -30,7 +30,7 @@
 ### Grunt
 
 * :white_check_mark: [Materialize CSS](https://github.com/Dogfalo/materialize/pull/640)
-* :mag: [nvd3](https://github.com/novus/nvd3/pull/782)
+* :mag: [nvd3](https://github.com/novus/nvd3/pull/782) (merged into [development](https://github.com/novus/nvd3/tree/development))
 * :white_check_mark: [Twitter Bootstrap](https://github.com/twbs/bootstrap/issues/15716)
 
 
