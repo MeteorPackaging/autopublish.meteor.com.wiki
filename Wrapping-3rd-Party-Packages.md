@@ -20,11 +20,11 @@ For now refer to [jspdf:core repository](https://github.com/MeteorPackaging/jspd
 once you've cloned a wrapper repo the steps to update the wrapper package to a newer version should be:
 
 * npm install
-* gulp getUpstream --tag <newtag>
+* gulp getUpstream --tag *newtag*
 * gulp test
-* gulp updateVersion --tag <newtag>
-* gulp updateRelease --tag <newtag>
-* git commit -am 'Bump to version <newtag>'
+* gulp updateVersion --tag *newtag*
+* gulp updateRelease --tag *newtag*
+* git commit -am 'Bump to version *newtag*'
 * git push
 * meteor publish
 
