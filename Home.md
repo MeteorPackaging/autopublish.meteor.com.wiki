@@ -25,7 +25,7 @@ We want to eventually get the repository enabled on autopublish.meteor.com toget
 8. Identify the build system in use (which is usually leveraged to keep files like `bower.json`, `composer.json`, and `component.json` up to date with new releases): grunt, gulp, make etc. 
 9. Hook into it to automatically generate the `package.js` file needed for `meteor publish`. For actual examples you can have a look at one of the [existing PRs]
 (https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration).  
-For **grunt**: Add your package.js file to grunt.initConfig 's replace in Gruntfile.js
+For **grunt**: Add your package.js file to grunt.initConfig 's replace or equivalent in Gruntfile.js
   ```
   // configure the tasks
   grunt.initConfig({
@@ -49,6 +49,28 @@ For **grunt**: Add your package.js file to grunt.initConfig 's replace in Gruntf
       },
     ...
    ```
+and make sure this task is registered
+   ```
+// define the tasks
+  grunt.registerTask(
+    'release',[
+      'copy',
+      'sass:expanded',
+      'sass:min',
+      'concat:dist',
+      'uglify:dist',
+      'usebanner:release',
+      'compress:main',
+      'compress:src',
+      'compress:starter_template',
+      'compress:parallax_template',
+      'replace:version',
+      'replace:readme',
+      'rename:rename_src',
+      'rename:rename_compiled'
+    ]
+  );
+  ```
 10. Figure out which files to add in the `package.js` file. Don't add the minified or uglified files because Meteor already does that during bundling. Look for `dist` type files instead.
   * Give a *GOOD* summary in `package.js` (for SEO on Atmosphere), instead of the library's tagline. Example:
 
