@@ -23,7 +23,32 @@ We want to eventually get the repository enabled on autopublish.meteor.com toget
 6. Read CONTRIBUTING.md and identify which branch is used for development (might be `master`, `devel`, `next`, `future`, etc...). Usually it is the one with more recent commits.
 7. Create a new `meteor-integration` branch starting from the one identified above: `git checkout -b meteor-integration remotes/upstream/devel`.
 8. Identify the build system in use (which is usually leveraged to keep files like `bower.json`, `composer.json`, and `component.json` up to date with new releases): grunt, gulp, make etc. 
-9. Hook into it to automatically generate the `package.js` file needed for `meteor publish`. For actual examples you can have a look at one of the [existing PRs](https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration).
+9. Hook into it to automatically generate the `package.js` file needed for `meteor publish`. For actual examples you can have a look at one of the [existing PRs]
+(https://github.com/MeteorPackaging/autopublish.meteor.com/wiki/Known-Attempts-to-get-Official-Integration).  
+For **grunt**: Add your package.js file to grunt.initConfig 's replace in Gruntfile.js
+  ```
+  // configure the tasks
+  grunt.initConfig({
+
+    ...
+
+    // Text Replace
+    replace: {
+      version: { // Does not edit README.md
+        src: [
+          'bower.json',
+          'package.json',
+          'package.js',
+          'jade/**/*.html'
+        ],
+        overwrite: true,
+        replacements: [{
+          from: grunt.option( "oldver" ),
+          to: grunt.option( "newver" )
+        }]
+      },
+    ...
+   ```
 10. Figure out which files to add in the `package.js` file. Don't add the minified or uglified files because Meteor already does that during bundling. Look for `dist` type files instead.
   * Give a *GOOD* summary in `package.js` (for SEO on Atmosphere), instead of the library's tagline. Example:
 
